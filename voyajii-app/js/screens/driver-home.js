@@ -23,11 +23,14 @@ VoyajiiRouter.register('driver-home', () => {
       <button type="button" onclick="VoyajiiRouter.navigate('driver-publish-wizard')" class="h-button-height bg-primary-container text-white rounded-lg font-label-bold flex items-center justify-center gap-2">
         <span class="material-symbols-outlined text-[18px]">add_road</span>Publier trajet
       </button>
+      <button type="button" onclick="VoyajiiRouter.navigate('driver-demand-heatmap')" class="h-button-height border border-border-subtle rounded-lg font-label-bold flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">insights</span>Heatmap
+      </button>
+    </section>
+    <section class="grid grid-cols-2 gap-sm">
       <button type="button" onclick="VoyajiiRouter.navigate('driver-earnings')" class="h-button-height border border-border-subtle rounded-lg font-label-bold flex items-center justify-center gap-2">
         <span class="material-symbols-outlined text-[18px]">payments</span>Revenus
       </button>
-    </section>
-    <section class="grid grid-cols-1 gap-sm">
       <button type="button" onclick="VoyajiiRouter.navigate('notifications')" class="h-button-height border border-border-subtle rounded-lg font-label-bold flex items-center justify-center gap-2">
         <span class="material-symbols-outlined text-[18px]">notifications</span>Smart notifs
       </button>

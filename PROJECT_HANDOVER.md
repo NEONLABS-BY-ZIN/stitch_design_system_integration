@@ -106,9 +106,12 @@
   - `voyajii_driver_incidents`
   - `voyajii_trip_waitlist`
 
-## 10) Removed Feature
-- Driver "best ride" shortcut removed from primary driver shortcuts/menu (heatmap entry removed from driver quick actions and drawer).
-- File left in codebase: `js/screens/driver-demand-heatmap.js` (not linked in driver menu now).
+## 10) Driver Heatmap Status
+- Driver Demand Heatmap is active and accessible again from:
+  - driver home quick actions (`Heatmap`)
+  - driver drawer menu (`Demand Heatmap`)
+- Screen file: `js/screens/driver-demand-heatmap.js`
+- Data source: `VoyajiiAPI.getDemandHeatmap()`
 
 ## 11) Key Screen Entry Points
 - Student:

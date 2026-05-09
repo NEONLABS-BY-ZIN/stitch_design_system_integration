@@ -53,6 +53,7 @@ const VoyajiiDrawer = (function () {
         },
         { icon: 'dark_mode', label: 'Thème clair/sombre', syncTheme: true, action: () => window.toggleTheme && window.toggleTheme() },
         { icon: 'add_road', label: 'Publier trajet', action: () => VoyajiiRouter.navigate('driver-publish-wizard') },
+        { icon: 'insights', label: 'Demand Heatmap', action: () => VoyajiiRouter.navigate('driver-demand-heatmap') },
         { icon: 'payments', label: 'Revenus', action: () => VoyajiiRouter.navigate('driver-earnings') },
         { icon: 'notifications', label: 'Notifications', action: () => VoyajiiRouter.navigate('notifications') },
         { icon: 'person', label: 'Profil', action: () => VoyajiiRouter.navigate('driver-profile') },
