@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Détail du Trajet - Passagers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#ffdbcc",
+                      "status-success": "#22C55E",
+                      "on-tertiary": "#522300",
+                      "surface-container": "#211e28",
+                      "surface": "#15121b",
+                      "on-tertiary-container": "#ffc3a1",
+                      "on-surface": "#e7e0ee",
+                      "on-secondary-container": "#571f00",
+                      "on-secondary-fixed-variant": "#7b2f00",
+                      "surface-bright": "#3b3742",
+                      "on-secondary": "#571f00",
+                      "inverse-surface": "#e7e0ee",
+                      "primary-container": "#6c2bd9",
+                      "inverse-on-surface": "#332f39",
+                      "tertiary-fixed-dim": "#ffb68b",
+                      "border-subtle": "#3D2480",
+                      "on-background": "#e7e0ee",
+                      "on-primary": "#3e008e",
+                      "primary": "#d2bcff",
+                      "outline": "#958da1",
+                      "on-error": "#690005",
+                      "surface-container-lowest": "#100d16",
+                      "on-tertiary-fixed-variant": "#753400",
+                      "surface-tint": "#d2bcff",
+                      "bg-deep-indigo": "#1F1147",
+                      "secondary": "#ffb694",
+                      "surface-container-low": "#1d1a24",
+                      "surface-variant": "#37333e",
+                      "surface-dim": "#15121b",
+                      "secondary-container": "#ff6a00",
+                      "error-container": "#93000a",
+                      "status-error": "#EF4444",
+                      "on-surface-variant": "#ccc3d7",
+                      "bg-card": "#2A1660",
+                      "outline-variant": "#4a4455",
+                      "text-muted": "#9B8EC4",
+                      "secondary-fixed-dim": "#ffb694",
+                      "primary-fixed": "#eaddff",
+                      "tertiary": "#ffb68b",
+                      "on-primary-fixed": "#25005a",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#dac7ff",
+                      "inverse-primary": "#7233df",
+                      "error": "#ffb4ab",
+                      "on-secondary-fixed": "#351000",
+                      "rating-yellow": "#FBBF24",
+                      "on-primary-fixed-variant": "#5900c7",
+                      "primary-fixed-dim": "#d2bcff",
+                      "tertiary-fixed": "#ffdbc8",
+                      "bg-off-white": "#F8F7FC",
+                      "background": "#15121b",
+                      "surface-container-highest": "#37333e",
+                      "on-tertiary-fixed": "#321200",
+                      "tertiary-container": "#914200",
+                      "surface-container-high": "#2c2832"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "container-padding": "16px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "nav-height": "64px",
+                      "input-height": "48px",
+                      "md": "16px",
+                      "button-height": "48px",
+                      "xs": "4px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "h3": [
+                              "League Spartan"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "League Spartan"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "League Spartan"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "League Spartan"
+                      ]
+              },
+              "fontSize": {
+                      "h3": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "16px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h1": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h2": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-bg-deep-indigo text-on-surface min-h-screen pb-[80px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#1F1147] border-b border-[#3D2480] shadow-lg shadow-[#6C2BD9]/10">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-full">
+<button class="text-[#6C2BD9] hover:bg-[#2A1660] transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-['League_Spartan'] font-bold text-lg tracking-tight text-white">Voyajii Conducteur</h1>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-[#3D2480]">
+<img alt="Photo de profil conducteur" class="w-full h-full object-cover" data-alt="A close up portrait of a young Algerian driver smiling warmly. He has short dark hair and is wearing a neat casual jacket. The lighting is bright and modern, set against a dark indigo high-contrast background. The image evokes trust and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVLN0vluMUnTmSLIQgCwg9w3HP8yuD8dJpyZeKQ2uFLhacicdwCaZn8RoN2aw7FL4ZKG8vDXqGy6l80lAUAtA7G4ZI8xhTEqRB-EAV0P0-er48ZvB4EZHVxi9kQYiOuU3pVMhbZy1p1KGPPfJ58qGKFvgc6PbFW8FXOAo9gNfNrnTy2DSWMm8j8PBY3AEvrfem1MqTXD62x2-lKl-jm150CG8ZwH2gp7OVUaiaoO8Ua8nMfJXvMZuloh_rzk3jbziW8wwedHnTCiMW"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 px-container-padding pb-xl">
+<!-- Back Button & Title Area -->
+<div class="flex items-center gap-md mb-lg">
+<button class="h-10 w-10 flex items-center justify-center rounded-full bg-surface-variant text-primary-container hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="font-h2 text-h2 text-on-surface">Détails du trajet</h2>
+</div>
+<!-- Trip Header Card -->
+<div class="bg-bg-card rounded-xl p-md shadow-[0_4px_20px_rgba(108,43,217,0.1)] mb-lg relative overflow-hidden">
+<!-- Decorative gradient accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/20 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="flex items-center gap-sm bg-status-success/20 text-status-success px-3 py-1 rounded-full w-max">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-bold text-label-bold text-[12px]">Confirmé</span>
+</div>
+<div class="text-right">
+<div class="font-h3 text-h3 text-secondary-container">250 DA</div>
+<div class="font-caption text-caption text-text-muted">Par place</div>
+</div>
+</div>
+<!-- Route Info -->
+<div class="flex items-stretch gap-md relative z-10">
+<div class="flex flex-col items-center justify-between py-1 w-6">
+<div class="w-3 h-3 rounded-full bg-primary-container z-10 shadow-[0_0_8px_rgba(108,43,217,0.8)]"></div>
+<div class="flex-1 w-[2px] bg-border-subtle my-1"></div>
+<div class="w-3 h-3 rounded-full border-[2px] border-secondary-container bg-bg-card z-10 shadow-[0_0_8px_rgba(255,106,0,0.5)]"></div>
+</div>
+<div class="flex-1 flex flex-col justify-between py-0 gap-lg">
+<div>
+<p class="font-body-md text-body-md text-text-muted mb-xs">08:00</p>
+<h3 class="font-h3 text-h3 text-on-surface">Université d'Alger 3 (Dely Ibrahim)</h3>
+</div>
+<div>
+<p class="font-body-md text-body-md text-text-muted mb-xs">08:45</p>
+<h3 class="font-h3 text-h3 text-on-surface">Place Audin, Alger Centre</h3>
+</div>
+</div>
+</div>
+<div class="mt-md pt-md border-t border-border-subtle flex justify-between items-center relative z-10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-text-muted">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">Lun, 12 Octobre</span>
+</div>
+<div class="flex items-center gap-sm bg-primary-container/10 px-3 py-1.5 rounded-lg border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container text-[18px]">group</span>
+<span class="font-label-bold text-label-bold text-primary-container text-[14px]">3 / 4 Places</span>
+</div>
+</div>
+</div>
+<!-- Passengers Section -->
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-md flex items-center gap-sm">
+                Passagers réservés
+                <span class="bg-primary-container text-white rounded-full w-6 h-6 flex items-center justify-center font-label-bold text-[12px]">3</span>
+</h3>
+<div class="flex flex-col gap-md">
+<!-- Passenger Card 1 -->
+<div class="bg-bg-card border border-border-subtle rounded-xl p-md flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-white font-h2 text-h2 shrink-0 shadow-[0_0_15px_rgba(108,43,217,0.3)]">
+                        YM
+                    </div>
+<div class="flex-1">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs">Yacine Merzouk</h4>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-text-muted font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                Porte Principale - Dely Ibrahim
+                            </div>
+<div class="flex items-center gap-xs text-secondary-container font-caption text-caption font-medium">
+<span class="material-symbols-outlined text-[14px]">phone_iphone</span>
+                                0550 12 34 56
+                            </div>
+</div>
+</div>
+<div class="flex gap-sm shrink-0">
+<button class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-primary-container hover:bg-surface-bright transition-colors border border-border-subtle">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary-container hover:bg-secondary-container/20 transition-colors border border-secondary-container/30">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Passenger Card 2 -->
+<div class="bg-bg-card border border-border-subtle rounded-xl p-md flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-white font-h2 text-h2 shrink-0 shadow-[0_0_15px_rgba(255,106,0,0.3)]">
+                        SF
+                    </div>
+<div class="flex-1">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs">Sarah Fertas</h4>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-text-muted font-caption text-caption">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                ITFC Ben Aknoun
+                            </div>
+<div class="flex items-center gap-xs text-secondary-container font-caption text-caption font-medium">
+<span class="material-symbols-outlined text-[14px]">phone_iphone</span>
+                                0770 98 76 54
+                            </div>
+</div>
+</div>
+<div class="flex gap-sm shrink-0">
+<button class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-primary-container hover:bg-surface-bright transition-colors border border-border-subtle">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary-container hover:bg-secondary-container/20 transition-colors border border-secondary-container/30">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+<!-- Passenger Card 3 -->
+<div class="bg-bg-card border border-border-subtle rounded-xl p-md flex items-center gap-md opacity-70">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-text-muted font-h2 text-h2 shrink-0 border border-border-subtle">
+                        AM
+                    </div>
+<div class="flex-1">
+<h4 class="font-label-bold text-label-bold text-on-surface mb-xs flex items-center gap-2">
+                            Amine Mansour
+                            <span class="bg-surface-variant text-text-muted text-[10px] px-2 py-0.5 rounded-sm font-caption">Annulé</span>
+</h4>
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-text-muted font-caption text-caption line-through">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                Chevalley
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Fixed CTA Area -->
+<div class="fixed bottom-[80px] left-0 w-full px-container-padding pb-md bg-gradient-to-t from-bg-deep-indigo via-bg-deep-indigo/90 to-transparent pt-xl z-40">
+<button class="w-full h-button-height rounded-xl bg-secondary-container text-white font-label-bold text-label-bold flex items-center justify-center gap-sm shadow-[0_4px_15px_rgba(255,106,0,0.4)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill">play_circle</span>
+                Démarrer le trajet
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 h-16 bg-[#1F1147] shadow-[0_-4px_10px_rgba(108,43,217,0.1)] border-t border-[#3D2480] flex justify-around items-center px-2 md:hidden">
+<button class="flex flex-col items-center justify-center text-[#6C2BD9] font-bold scale-110 active:scale-90 duration-150 transition-all">
+<span class="material-symbols-outlined" data-weight="fill">directions_bus</span>
+<span class="font-['League_Spartan'] font-medium text-[10px] mt-1">Trajets</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-white transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['League_Spartan'] font-medium text-[10px] mt-1">Revenus</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-white transition-all active:scale-90 duration-150 relative">
+<div class="absolute top-0 right-2 w-2 h-2 bg-secondary-container rounded-full"></div>
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-['League_Spartan'] font-medium text-[10px] mt-1">Alertes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 opacity-70 hover:text-white transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-['League_Spartan'] font-medium text-[10px] mt-1">Profil</span>
+</button>
+</nav>
+</body></html>

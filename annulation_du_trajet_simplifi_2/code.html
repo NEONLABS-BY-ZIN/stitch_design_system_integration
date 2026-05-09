@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyajii - Annulation</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=League+Spartan:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#914200",
+                        "on-tertiary-fixed": "#321200",
+                        "surface-container-high": "#2c2832",
+                        "tertiary-fixed": "#ffdbc8",
+                        "primary-fixed-dim": "#d2bcff",
+                        "rating-yellow": "#FBBF24",
+                        "on-primary-fixed-variant": "#5900c7",
+                        "on-secondary-fixed": "#351000",
+                        "surface-container-highest": "#37333e",
+                        "background": "#15121b",
+                        "bg-off-white": "#F8F7FC",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#25005a",
+                        "tertiary": "#ffb68b",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#7233df",
+                        "on-primary-container": "#dac7ff",
+                        "outline-variant": "#4a4455",
+                        "status-error": "#EF4444",
+                        "on-surface-variant": "#ccc3d7",
+                        "bg-card": "#2A1660",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed-dim": "#ffb694",
+                        "text-muted": "#9B8EC4",
+                        "surface-container-low": "#1d1a24",
+                        "secondary": "#ffb694",
+                        "bg-deep-indigo": "#1F1147",
+                        "surface-tint": "#d2bcff",
+                        "surface-container-lowest": "#100d16",
+                        "on-tertiary-fixed-variant": "#753400",
+                        "on-error": "#690005",
+                        "secondary-container": "#ff6a00",
+                        "surface-dim": "#15121b",
+                        "surface-variant": "#37333e",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "border-subtle": "#3D2480",
+                        "primary-container": "#6c2bd9",
+                        "inverse-on-surface": "#332f39",
+                        "inverse-surface": "#e7e0ee",
+                        "outline": "#958da1",
+                        "primary": "#d2bcff",
+                        "on-primary": "#3e008e",
+                        "on-background": "#e7e0ee",
+                        "on-secondary-fixed-variant": "#7b2f00",
+                        "on-secondary-container": "#571f00",
+                        "on-surface": "#e7e0ee",
+                        "surface-bright": "#3b3742",
+                        "on-secondary": "#571f00",
+                        "on-tertiary": "#522300",
+                        "status-success": "#22C55E",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-tertiary-container": "#ffc3a1",
+                        "surface": "#15121b",
+                        "surface-container": "#211e28"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "16px",
+                        "base": "8px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "button-height": "48px",
+                        "sm": "8px",
+                        "nav-height": "64px",
+                        "input-height": "48px"
+                    },
+                    "fontFamily": {
+                        "h3": ["League Spartan"],
+                        "caption": ["Inter"],
+                        "h1": ["League Spartan"],
+                        "body-lg": ["Inter"],
+                        "h2": ["League Spartan"],
+                        "label-bold": ["League Spartan"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-bold": ["16px", { "lineHeight": "1", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-bg-deep-indigo text-white antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+<!-- Mobile Container Wrapper -->
+<div class="max-w-md w-full mx-auto min-h-screen flex flex-col relative bg-bg-deep-indigo shadow-2xl shadow-black/50">
+<!-- Header: Minimal Back Navigation (Transactional Screen - Nav Shell Suppressed) -->
+<header class="flex items-center justify-between px-container-padding h-16 w-full z-10">
+<button aria-label="Retour" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-white text-[24px]">arrow_back</span>
+</button>
+<span class="font-h3 text-h3 text-transparent bg-clip-text bg-gradient-to-r from-primary-container to-secondary-container italic font-black">Voyajii<span class="text-secondary-container">...</span></span>
+<div class="w-10"></div> <!-- Balancer -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-container-padding pt-md pb-xl">
+<!-- Graphic/Icon Area -->
+<div class="w-16 h-16 rounded-full bg-status-error/10 flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-status-error text-[32px]" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<!-- Headline -->
+<h1 class="font-h1 text-h1 text-white mb-base">Annuler le trajet</h1>
+<p class="font-body-lg text-body-lg text-text-muted mb-xl">Êtes-vous sûr de vouloir annuler votre réservation pour ce trajet ?</p>
+<!-- Trip Summary Card -->
+<div class="bg-bg-card rounded-xl p-md mb-lg border border-border-subtle shadow-sm shadow-[#6C2BD9]/10 relative overflow-hidden">
+<!-- Subtle background map snippet -->
+<div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay" data-alt="A sleek, dark-themed UI map snippet showing an abstract route network. The map uses a deep indigo base with subtle electric purple path lines and high-contrast, modern mobility app aesthetic, moody lighting, crisp vector-style details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3CQWFdqXZT10zZOV-9BKmHmJwbPnz4DxsId2xeBs4__A3vGGmm-GAobMyFprgySQYclRWuofD_k2-87ITGJexrZmqS1PsbEt_tuM7nKzHEH9uRtrFhK3hP17a7d22YNoSKSogCPAWxLswGzRluucymA8OhICW6ik9GqMbW2ijd-bs5slC2Gkg-pWrar8pGXDX9HKJ40m0ixAEPN6ke76Nqgk7OHmk1pwZk0IX3cKW6FFpe5EhXDxY-GZKLg7TrWW62ccH8M6KYSGS'); background-size: cover; background-position: center;"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-bold text-label-bold text-primary-fixed-dim">Jeu. 24 Oct</span>
+<span class="font-label-bold text-label-bold text-white">1500 DZD</span>
+</div>
+<div class="flex flex-col gap-xs relative">
+<!-- Timeline line -->
+<div class="absolute left-[9px] top-[14px] bottom-[14px] w-[2px] bg-border-subtle"></div>
+<!-- Origin -->
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="font-h3 text-h3 text-white">Alger (Gare Routière)</span>
+</div>
+<!-- Destination -->
+<div class="flex items-center gap-sm mt-md">
+<span class="material-symbols-outlined text-secondary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-h3 text-h3 text-white">Oran (USTO)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Warning Policy Card (Neon Orange Border) -->
+<!-- Flexible space to push buttons to bottom if needed -->
+<div class="flex-1 min-h-[32px]"></div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-base mt-auto">
+<button class="w-full h-button-height bg-primary-container hover:bg-inverse-primary text-white font-label-bold text-label-bold rounded-lg flex items-center justify-center transition-colors active:scale-[0.98]">
+                    Garder ma réservation
+                </button>
+<button class="w-full h-button-height bg-status-error hover:bg-error-container text-white font-label-bold text-label-bold rounded-lg flex items-center justify-center transition-colors active:scale-[0.98]">
+                    Confirmer l'annulation
+                </button>
+</div>
+</main>
+</div>
+</body></html>

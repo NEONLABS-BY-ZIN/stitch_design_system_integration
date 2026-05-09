@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profil Chauffeur</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=League+Spartan:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#37333e",
+                    "status-error": "#EF4444",
+                    "tertiary-container": "#914200",
+                    "outline-variant": "#4a4455",
+                    "surface-variant": "#37333e",
+                    "surface-container-lowest": "#100d16",
+                    "inverse-surface": "#e7e0ee",
+                    "bg-deep-indigo": "#1F1147",
+                    "background": "#15121b",
+                    "surface-bright": "#3b3742",
+                    "text-muted": "#9B8EC4",
+                    "on-tertiary-container": "#ffc3a1",
+                    "rating-yellow": "#FBBF24",
+                    "outline": "#958da1",
+                    "on-primary": "#3e008e",
+                    "inverse-primary": "#7233df",
+                    "surface-container": "#211e28",
+                    "on-primary-fixed": "#25005a",
+                    "tertiary-fixed-dim": "#ffb68b",
+                    "secondary": "#ffb694",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#ffb694",
+                    "secondary-container": "#ff6a00",
+                    "surface": "#15121b",
+                    "on-tertiary": "#522300",
+                    "on-secondary": "#571f00",
+                    "border-subtle": "#3D2480",
+                    "on-primary-container": "#dac7ff",
+                    "secondary-fixed": "#ffdbcc",
+                    "primary-fixed-dim": "#d2bcff",
+                    "tertiary-fixed": "#ffdbc8",
+                    "on-surface": "#e7e0ee",
+                    "on-secondary-fixed-variant": "#7b2f00",
+                    "bg-card": "#2A1660",
+                    "primary": "#d2bcff",
+                    "on-secondary-container": "#571f00",
+                    "surface-container-low": "#1d1a24",
+                    "surface-tint": "#d2bcff",
+                    "status-success": "#22C55E",
+                    "on-tertiary-fixed": "#321200",
+                    "on-secondary-fixed": "#351000",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#753400",
+                    "inverse-on-surface": "#332f39",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#2c2832",
+                    "bg-off-white": "#F8F7FC",
+                    "surface-dim": "#15121b",
+                    "tertiary": "#ffb68b",
+                    "on-primary-fixed-variant": "#5900c7",
+                    "primary-container": "#6c2bd9",
+                    "on-surface-variant": "#ccc3d7",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#eaddff",
+                    "on-background": "#e7e0ee"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "base": "8px",
+                    "button-height": "48px",
+                    "xs": "4px",
+                    "input-height": "48px",
+                    "container-padding": "16px",
+                    "nav-height": "64px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "h2": ["League Spartan"],
+                    "h1": ["League Spartan"],
+                    "caption": ["Inter"],
+                    "label-bold": ["League Spartan"],
+                    "body-lg": ["Inter"],
+                    "h3": ["League Spartan"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "label-bold": ["16px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-bg-deep-indigo text-on-surface font-body-md antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-40 bg-[#1F1147] shadow-lg shadow-black/20">
+<div class="flex items-center justify-between px-4 h-16 w-full">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#2A1660] active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-[#6C2BD9] group-hover:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-['League_Spartan'] font-bold text-lg text-[#6C2BD9]">Profil Chauffeur</h1>
+<div class="w-10 h-10"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto pt-24 pb-32 px-container-padding flex flex-col gap-lg">
+<!-- Avatar & Header Section -->
+<section class="flex flex-col items-center text-center gap-md">
+<div class="relative inline-block">
+<img alt="Driver Avatar" class="w-32 h-32 rounded-full border-4 border-primary-container object-cover shadow-[0_8px_24px_rgba(108,43,217,0.3)]" data-alt="A highly detailed, professional headshot of a confident young Algerian male driver in his late 20s. He is wearing a dark, modern jacket over a dark t-shirt. The lighting is cinematic and dramatic, casting soft highlights on his face against an expansive, pure deep indigo background. The overall mood is trustworthy, competent, and technologically forward, fitting perfectly within a premium, high-contrast dark mode ride-hailing application aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcHN2m5zo2_GN39K_YoAvdwcToimu3OEsLjG8VMbPVdOos0b-Q6OlmxHYhaM-4q2vQKbbIbN-_etS17GtLpqu9jkAssQZD8CFFoVMdyeIZTyLv7l5WnQdiSGl6uwiviwlixZOuVa-9tdrJVbi7AP0OM7XOhLFuoHIyh-V-Xo6WRVkj7OMRBNQBDlWzxcOnu3baAkUD204eAmyiIUGElbkMjSJmmvlxcwEBXVDZ_nJR4GlDJVTdf5bHFATXEMu6fLLv1kY4YSk3CsN7"/>
+<button class="absolute bottom-0 right-0 w-10 h-10 bg-primary-container text-white rounded-full flex items-center justify-center shadow-lg border-2 border-bg-deep-indigo hover:bg-inverse-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<h2 class="font-h2 text-h2 text-on-surface">Ahmed B.</h2>
+<div class="inline-flex items-center gap-2 bg-primary-container/20 border border-primary-container/30 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-caption text-caption font-semibold text-primary-fixed-dim uppercase tracking-wider">Chauffeur Certifié</span>
+</div>
+</div>
+</section>
+<!-- Statistics Grid -->
+<section class="grid grid-cols-3 gap-sm">
+<div class="bg-bg-card rounded-xl p-md flex flex-col items-center justify-center gap-xs shadow-[0_4px_12px_rgba(108,43,217,0.05)] border border-border-subtle/50">
+<span class="font-label-bold text-label-bold text-on-surface flex items-center gap-1">
+                    4.9 <span class="material-symbols-outlined text-rating-yellow text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+<span class="font-caption text-caption text-text-muted">Note</span>
+</div>
+<div class="bg-bg-card rounded-xl p-md flex flex-col items-center justify-center gap-xs shadow-[0_4px_12px_rgba(108,43,217,0.05)] border border-border-subtle/50">
+<span class="font-label-bold text-label-bold text-on-surface">124</span>
+<span class="font-caption text-caption text-text-muted">Trajets</span>
+</div>
+<div class="bg-bg-card rounded-xl p-md flex flex-col items-center justify-center gap-xs shadow-[0_4px_12px_rgba(108,43,217,0.05)] border border-border-subtle/50">
+<span class="font-label-bold text-label-bold text-on-surface">2 ans</span>
+<span class="font-caption text-caption text-text-muted">Exp.</span>
+</div>
+</section>
+<!-- Personal Information Form (Read Only) -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Informations Personnelles</h3>
+<div class="flex flex-col gap-1">
+<label class="font-caption text-caption text-text-muted ml-1">Nom complet</label>
+<div class="h-input-height bg-surface-container/50 border border-border-subtle rounded-lg px-md flex items-center">
+<span class="font-body-md text-body-md text-on-surface">Ahmed Benali</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-caption text-caption text-text-muted ml-1">Adresse Email</label>
+<div class="h-input-height bg-surface-container/50 border border-border-subtle rounded-lg px-md flex items-center">
+<span class="font-body-md text-body-md text-on-surface">ahmed.chauffeur@email.com</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-caption text-caption text-text-muted ml-1">Numéro de téléphone</label>
+<div class="h-input-height bg-surface-container/50 border border-border-subtle rounded-lg px-md flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">+213 555 12 34 56</span>
+<span class="material-symbols-outlined text-status-success text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 mt-2">
+<label class="font-caption text-caption text-text-muted ml-1">Véhicule Actuel</label>
+<div class="bg-bg-card border border-primary-container/50 rounded-lg p-md flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed-dim">directions_bus</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-on-surface">Renault Trafic</span>
+<span class="font-caption text-caption text-primary-fixed-dim tracking-widest mt-1">ABC-123-DZ</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="flex flex-col gap-4 mt-4">
+<button class="h-button-height w-full rounded-xl border-2 border-primary-container text-primary-container font-label-bold text-label-bold flex items-center justify-center gap-2 hover:bg-primary-container/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined">edit_note</span>
+                Modifier les informations
+            </button>
+<button class="h-button-height w-full rounded-xl flex items-center justify-center gap-2 text-text-muted hover:text-status-error active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-status-error group-hover:scale-110 transition-transform">logout</span>
+<span class="font-label-bold text-label-bold">Déconnexion</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 bg-[#1F1147] h-16 shadow-[0_-4px_12px_rgba(108,43,217,0.1)] pb-safe">
+<!-- Tab 1: Inactive -->
+<a class="flex flex-col items-center justify-center text-white/50 hover:text-[#6C2BD9]/80 active:scale-90 transition-all duration-200 group w-20" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-1 transition-transform mb-1">directions_bus</span>
+<span class="font-['League_Spartan'] font-bold text-[10px] uppercase tracking-wider">Mes Trajets</span>
+</a>
+<!-- Tab 2: Inactive -->
+<a class="flex flex-col items-center justify-center text-white/50 hover:text-[#6C2BD9]/80 active:scale-90 transition-all duration-200 group w-20" href="#">
+<span class="material-symbols-outlined group-hover:-translate-y-1 transition-transform mb-1">notifications</span>
+<span class="font-['League_Spartan'] font-bold text-[10px] uppercase tracking-wider">Notifications</span>
+</a>
+<!-- Tab 3: Active -->
+<a class="flex flex-col items-center justify-center text-[#6C2BD9] scale-110 transition-all active:scale-90 duration-200 w-20" href="#">
+<div class="relative">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#6C2BD9] rounded-full"></div>
+</div>
+<span class="font-['League_Spartan'] font-bold text-[10px] uppercase tracking-wider mt-1">Profil</span>
+</a>
+</nav>
+</body></html>

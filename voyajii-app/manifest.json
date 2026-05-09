@@ -1,0 +1,10 @@
+{
+  "name": "Voyajii",
+  "short_name": "Voyajii",
+  "description": "Transport étudiant inter-wilayas en Algérie",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1F1147",
+  "theme_color": "#1F1147",
+  "lang": "fr"
+}

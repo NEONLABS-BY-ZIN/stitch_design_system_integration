@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historique des Trajets - Voyajii</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#eaddff",
+                        "surface-container-lowest": "#100d16",
+                        "bg-deep-indigo": "#1F1147",
+                        "surface-container": "#211e28",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5900c7",
+                        "surface-bright": "#3b3742",
+                        "status-success": "#22C55E",
+                        "on-secondary-container": "#571f00",
+                        "surface-variant": "#37333e",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#ffb694",
+                        "text-muted": "#9B8EC4",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "primary-fixed-dim": "#d2bcff",
+                        "on-surface": "#e7e0ee",
+                        "on-tertiary": "#522300",
+                        "secondary-fixed": "#ffdbcc",
+                        "surface-container-low": "#1d1a24",
+                        "border-subtle": "#3D2480",
+                        "background": "#15121b",
+                        "outline": "#958da1",
+                        "on-background": "#e7e0ee",
+                        "tertiary-container": "#914200",
+                        "on-tertiary-fixed": "#321200",
+                        "bg-off-white": "#F8F7FC",
+                        "bg-card": "#2A1660",
+                        "rating-yellow": "#FBBF24",
+                        "tertiary": "#ffb68b",
+                        "status-error": "#EF4444",
+                        "inverse-on-surface": "#332f39",
+                        "on-tertiary-fixed-variant": "#753400",
+                        "primary-container": "#6c2bd9",
+                        "tertiary-fixed": "#ffdbc8",
+                        "primary": "#d2bcff",
+                        "on-primary": "#3e008e",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#d2bcff",
+                        "surface-container-high": "#2c2832",
+                        "secondary-container": "#ff6a00",
+                        "on-tertiary-container": "#ffc3a1",
+                        "surface-container-highest": "#37333e",
+                        "on-surface-variant": "#ccc3d7",
+                        "on-secondary-fixed-variant": "#7b2f00",
+                        "secondary": "#ffb694",
+                        "on-secondary": "#571f00",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#7233df",
+                        "surface-dim": "#15121b",
+                        "inverse-surface": "#e7e0ee",
+                        "surface": "#15121b",
+                        "on-secondary-fixed": "#351000",
+                        "on-primary-fixed": "#25005a",
+                        "outline-variant": "#4a4455",
+                        "on-primary-container": "#dac7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "button-height": "48px",
+                        "container-padding": "16px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "input-height": "48px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "nav-height": "64px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["League Spartan"],
+                        "caption": ["Inter"],
+                        "h1": ["League Spartan"],
+                        "h2": ["League Spartan"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-bold": ["League Spartan"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-bold": ["16px", { "lineHeight": "1", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.bg-deep-indigo'); color: theme('colors.on-surface'); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-[env(safe-area-inset-bottom)] bg-bg-deep-indigo text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest text-primary font-['League_Spartan'] font-bold tracking-tight text-lg docked full-width top-0 z-50 border-b border-border-subtle shadow-lg shadow-black/40 flex justify-between items-center h-16 px-4 w-full sticky">
+<button class="text-primary hover:bg-primary-container/20 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</button>
+<div class="flex items-center text-white font-['League_Spartan'] font-[900] text-2xl tracking-tighter">
+<span>Voya</span>
+<span class="flex flex-col items-center leading-none">
+<span class="flex gap-[1px] mb-[-4px]">
+<span class="w-[3px] h-[3px] rounded-full bg-white"></span>
+<span class="w-[3px] h-[3px] rounded-full bg-white"></span>
+<span class="w-[3px] h-[3px] rounded-full bg-white"></span>
+</span>
+<span>jii</span>
+</span>
+</div>
+<button class="text-primary hover:bg-primary-container/20 transition-colors active:scale-95 duration-150 p-1 rounded-full flex items-center justify-center">
+<img alt="User student profile photo" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf_54tJmDvgcIKnvNleNfW_8p0INdggUQJAp3WhhwTVdtKKgwY759XYkXvqEdS5ixz8h-_Wpk_G8NBChzOxpJeNFkITqvw0wEQKYherb24AdHEbn5hJ4vLeMq1wfwKVl-0Sifu979tZzGtNmEQpx4hqWj0nWQ1OUDFkyqcW4RkUB0EkJhiWc5cBQWbfKD89Q-E-BKbeWgke5rK9cyCPk3YaMC2dIDBm0Fogr7VRzRTW87cUe326XSGR_9EBJLpNoi9hIR3HCg4RoLW"/>
+</button>
+</header>
+<!-- Main Content -->
+<main class="p-container-padding pb-nav-height pt-md max-w-2xl mx-auto flex flex-col gap-md">
+<header class="mb-sm">
+<h1 class="font-h1 text-h1 text-white">Historique</h1>
+<p class="font-body-md text-body-md text-text-muted mt-xs">Vos récents trajets étudiants.</p>
+</header>
+<!-- Filters / Tabs (Bento-ish) -->
+<div class="flex gap-sm overflow-x-auto pb-2 scrollbar-hide -mx-container-padding px-container-padding md:mx-0 md:px-0">
+<button class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-4 py-2 rounded-full whitespace-nowrap active:scale-95 transition-transform">Tous</button>
+<button class="bg-surface-variant text-on-surface-variant border border-outline-variant font-label-bold text-label-bold px-4 py-2 rounded-full whitespace-nowrap hover:bg-surface-bright active:scale-95 transition-transform">Terminés</button>
+<button class="bg-surface-variant text-on-surface-variant border border-outline-variant font-label-bold text-label-bold px-4 py-2 rounded-full whitespace-nowrap hover:bg-surface-bright active:scale-95 transition-transform">Annulés</button>
+</div>
+<!-- Trip List -->
+<div class="flex flex-col gap-md">
+<!-- Card 1: Completed -->
+<div class="bg-bg-card rounded-xl p-md border border-border-subtle shadow-[0_4px_12px_rgba(108,43,217,0.1)] flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="bg-status-success/20 text-status-success font-label-bold text-caption px-2 py-1 rounded-md uppercase tracking-wide">Terminé</span>
+<span class="font-caption text-caption text-text-muted">12 Oct 2023</span>
+</div>
+<span class="font-h3 text-h3 text-primary">850 DA</span>
+</div>
+<div class="flex gap-md items-stretch mt-2">
+<!-- Vertical Timeline -->
+<div class="flex flex-col items-center justify-between py-1">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<div class="w-[2px] h-full bg-border-subtle my-1"></div>
+<div class="w-3 h-3 rounded-full border-2 border-secondary-container bg-bg-card"></div>
+</div>
+<!-- Route Info -->
+<div class="flex flex-col justify-between flex-1 py-0.5">
+<div>
+<h3 class="font-h3 text-body-lg text-on-surface">Alger (Gare Agha)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">08:30 AM</p>
+</div>
+<div class="mt-2">
+<h3 class="font-h3 text-body-lg text-on-surface">Oran (Gare Centrale)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">14:15 PM</p>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-border-subtle flex justify-end">
+<button class="font-label-bold text-body-md hover:text-primary transition-colors flex items-center gap-1 text-primary">850 DA</button>
+</div>
+</div>
+<!-- Card 2: Cancelled -->
+<div class="bg-bg-card rounded-xl p-md border border-border-subtle shadow-[0_4px_12px_rgba(108,43,217,0.1)] flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="bg-status-error/20 text-status-error font-label-bold text-caption px-2 py-1 rounded-md uppercase tracking-wide">Annulé</span>
+<span class="font-caption text-caption text-text-muted">05 Oct 2023</span>
+</div>
+<span class="font-h3 text-h3 text-text-muted line-through">400 DA</span>
+</div>
+<div class="flex gap-md items-stretch mt-2 opacity-70">
+<div class="flex flex-col items-center justify-between py-1">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-[2px] h-full bg-outline-variant/30 my-1"></div>
+<div class="w-3 h-3 rounded-full border-2 border-outline-variant bg-bg-card"></div>
+</div>
+<div class="flex flex-col justify-between flex-1 py-0.5">
+<div>
+<h3 class="font-h3 text-body-lg text-on-surface">Blida (Université)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">16:00 PM</p>
+</div>
+<div class="mt-2">
+<h3 class="font-h3 text-body-lg text-on-surface">Alger (Tafourah)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">17:30 PM</p>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-border-subtle flex justify-end">
+<button class="text-text-muted font-label-bold text-body-md hover:text-on-surface transition-colors flex items-center gap-1">
+                        Détails d'annulation
+                        <span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Completed -->
+<div class="bg-bg-card rounded-xl p-md border border-border-subtle shadow-[0_4px_12px_rgba(108,43,217,0.1)] flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<span class="bg-status-success/20 text-status-success font-label-bold text-caption px-2 py-1 rounded-md uppercase tracking-wide">Terminé</span>
+<span class="font-caption text-caption text-text-muted">28 Sep 2023</span>
+</div>
+<span class="font-h3 text-h3 text-primary">850 DA</span>
+</div>
+<div class="flex gap-md items-stretch mt-2">
+<!-- Vertical Timeline -->
+<div class="flex flex-col items-center justify-between py-1">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<div class="w-[2px] h-full bg-border-subtle my-1"></div>
+<div class="w-3 h-3 rounded-full border-2 border-secondary-container bg-bg-card"></div>
+</div>
+<!-- Route Info -->
+<div class="flex flex-col justify-between flex-1 py-0.5">
+<div>
+<h3 class="font-h3 text-body-lg text-on-surface">Constantine (Gare Routière)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">09:00 AM</p>
+</div>
+<div class="mt-2">
+<h3 class="font-h3 text-body-lg text-on-surface">Setif (Centre)</h3>
+<p class="font-body-md text-body-md text-text-muted mt-xs">11:30 AM</p>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-3 border-t border-border-subtle flex justify-end">
+<button class="font-label-bold text-body-md hover:text-primary transition-colors flex items-center gap-1 text-primary">850 DA</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container-lowest text-primary font-['League_Spartan'] font-bold text-[10px] uppercase tracking-wider fixed bottom-0 w-full h-16 rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.4)] left-0 z-50 flex justify-around items-center px-4 pb-safe md:hidden border-t border-border-subtle">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+            Accueil
+        </a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl px-3 py-1 hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">directions_bus</span>
+            Trajets
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">notifications</span>
+            Notifications
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            Profil
+        </a>
+</nav>
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyajii - Login &amp; Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "text-muted": "#9B8EC4",
+                      "status-success": "#22C55E",
+                      "surface-tint": "#d2bcff",
+                      "surface-container": "#211e28",
+                      "bg-deep-indigo": "#1F1147",
+                      "primary-fixed-dim": "#d2bcff",
+                      "primary": "#d2bcff",
+                      "secondary-fixed": "#ffdbcc",
+                      "outline-variant": "#4a4455",
+                      "surface-bright": "#3b3742",
+                      "rating-yellow": "#FBBF24",
+                      "on-secondary-fixed-variant": "#7b2f00",
+                      "on-tertiary-fixed": "#321200",
+                      "inverse-on-surface": "#332f39",
+                      "tertiary": "#ffb68b",
+                      "inverse-primary": "#7233df",
+                      "on-tertiary": "#522300",
+                      "on-primary": "#3e008e",
+                      "on-secondary-fixed": "#351000",
+                      "bg-card": "#2A1660",
+                      "outline": "#958da1",
+                      "status-error": "#EF4444",
+                      "primary-fixed": "#eaddff",
+                      "on-primary-fixed": "#25005a",
+                      "surface-container-low": "#1d1a24",
+                      "surface-container-high": "#2c2832",
+                      "on-tertiary-container": "#ffc3a1",
+                      "surface": "#15121b",
+                      "secondary-fixed-dim": "#ffb694",
+                      "surface-container-highest": "#37333e",
+                      "on-secondary": "#571f00",
+                      "on-surface-variant": "#ccc3d7",
+                      "surface-dim": "#15121b",
+                      "tertiary-fixed": "#ffdbc8",
+                      "on-primary-fixed-variant": "#5900c7",
+                      "tertiary-fixed-dim": "#ffb68b",
+                      "primary-container": "#6c2bd9",
+                      "surface-variant": "#37333e",
+                      "secondary": "#ffb694",
+                      "on-primary-container": "#dac7ff",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#571f00",
+                      "on-tertiary-fixed-variant": "#753400",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#ff6a00",
+                      "on-error": "#690005",
+                      "on-surface": "#e7e0ee",
+                      "error": "#ffb4ab",
+                      "surface-container-lowest": "#100d16",
+                      "border-subtle": "#3D2480",
+                      "inverse-surface": "#e7e0ee",
+                      "bg-off-white": "#F8F7FC",
+                      "background": "#15121b",
+                      "tertiary-container": "#914200",
+                      "on-background": "#e7e0ee"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "32px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "button-height": "48px",
+                      "container-padding": "16px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "nav-height": "64px",
+                      "input-height": "48px"
+              },
+              "fontFamily": {
+                      "h3": [
+                              "League Spartan"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "League Spartan"
+                      ],
+                      "h1": [
+                              "League Spartan"
+                      ],
+                      "h2": [
+                              "League Spartan"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "h3": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "16px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "h1": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "h2": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-bg-deep-indigo text-on-surface min-h-screen flex flex-col antialiased">
+<main class="flex-1 flex flex-col items-center justify-center p-container-padding relative">
+<!-- Decorative Background Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-container rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary-container rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+<div class="w-full max-w-[400px] z-10">
+<!-- Header / Logo Area -->
+<div class="text-center mb-xl flex flex-col items-center">
+<div class="flex items-center justify-center gap-xs mb-sm">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface tracking-tight">Voyajii</h1>
+<p class="font-body-md text-body-md text-text-muted mt-sm">Ton campus, ton trajet.</p>
+</div>
+<!-- Glassmorphism Container -->
+<div class="bg-bg-card/80 backdrop-blur-md rounded-xl border border-border-subtle p-lg shadow-[0_8px_32px_rgba(108,43,217,0.15)] relative overflow-hidden">
+<!-- Subtle top highlight for glass effect -->
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div>
+<!-- Tabs -->
+<div class="flex border-b border-border-subtle mb-lg">
+<button class="flex-1 pb-sm border-b-2 border-primary-container text-on-surface font-label-bold text-label-bold">Connexion</button>
+<button class="flex-1 pb-sm border-b-2 border-transparent text-text-muted font-label-bold text-label-bold hover:text-on-surface transition-colors">Inscription</button>
+</div>
+<!-- Form -->
+<form class="space-y-md flex flex-col">
+<div class="space-y-xs">
+<label class="font-caption text-caption text-text-muted block ml-xs">Email ou téléphone étudiant</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-muted" style="font-variation-settings: 'FILL' 0;">person</span>
+<input class="w-full h-input-height bg-surface-container rounded-lg border border-border-subtle pl-xl pr-sm text-on-surface font-body-md text-body-md placeholder:text-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="etudiant@univ.dz" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-caption text-caption text-text-muted block ml-xs">Mot de passe</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-text-muted" style="font-variation-settings: 'FILL' 0;">lock</span>
+<input class="w-full h-input-height bg-surface-container rounded-lg border border-border-subtle pl-xl pr-sm text-on-surface font-body-md text-body-md placeholder:text-outline-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" placeholder="••••••••" type="password"/>
+<button class="absolute right-sm top-1/2 -translate-y-1/2 text-text-muted hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">visibility_off</span>
+</button>
+</div>
+<div class="flex justify-end mt-2">
+<a class="font-caption text-caption text-primary-container hover:text-primary transition-colors" href="#">Mot de passe oublié ?</a>
+</div>
+</div>
+<button class="w-full h-button-height bg-primary-container text-on-primary-container font-label-bold text-label-bold rounded-xl mt-sm hover:bg-inverse-primary transition-colors active:scale-[0.98] flex items-center justify-center gap-sm" type="submit">
+<span>Se connecter</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</form>
+<div class="mt-lg pt-lg border-t border-border-subtle text-center">
+<p class="font-caption text-caption text-text-muted mb-sm">Ou continuer avec</p>
+<button class="w-full h-button-height bg-surface-container border border-border-subtle rounded-xl flex items-center justify-center gap-sm hover:bg-surface-bright transition-colors active:scale-[0.98]">
+<!-- Simple Google Icon Placeholder -->
+<div class="w-5 h-5 bg-white rounded-full flex items-center justify-center font-bold text-bg-deep-indigo text-[12px]">G</div>
+<span class="font-body-md text-body-md text-on-surface">Google Universitaire</span>
+</button>
+</div>
+</div>
+<p class="text-center font-caption text-caption text-text-muted mt-lg">En continuant, tu acceptes nos <a class="text-on-surface underline" href="#">Conditions</a></p>
+</div>
+</main>
+</body></html>
