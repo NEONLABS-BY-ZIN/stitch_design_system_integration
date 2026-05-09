@@ -41,26 +41,49 @@ function nfCardFixed(n) {
     ? `<span class="inline-block text-[10px] px-2 py-[2px] rounded-full border border-primary-container/30 text-primary-container mb-1">Smart</span>`
     : '';
   return `
-<div class="relative bg-[#2A1660] rounded-[12px] p-4 flex gap-4 items-start shadow-[0_4px_20px_rgba(108,43,217,0.1)] border border-[#3D2480] ${border} hover:opacity-95 transition-opacity cursor-pointer" role="button" onclick="window.nfMarkRead('${n.id}')">
+<div class="relative bg-bg-card rounded-xl p-4 flex gap-4 items-start shadow-[0_4px_20px_rgba(108,43,217,0.1)] border border-border-subtle ${border} hover:opacity-95 transition-opacity cursor-pointer" role="button" onclick="window.nfOpen('${n.id}')">
   ${dot}
   <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${iconWrap}">
     <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">${ico}</span>
   </div>
   <div class="flex-1 min-w-0 flex flex-col gap-1 pt-1">
     ${smartTag}
-    <h3 class="font-label-bold text-label-bold text-white truncate">${n.title}</h3>
+    <h3 class="font-label-bold text-label-bold text-on-surface truncate">${n.title}</h3>
     <p class="font-body-md text-body-md text-text-muted leading-relaxed">${n.body}</p>
     <span class="font-caption text-caption text-text-muted/60 mt-1">${n.time}</span>
   </div>
 </div>`;
 }
 
-window.nfMarkRead = async function (id) {
+function nfResolveAction(n) {
+  const role = VoyajiiState.get('role');
+  if (n && n.action && n.action.screen) return n.action;
+  if (role === 'driver') {
+    if (n.type === 'alert') return { screen: 'driver-demand-heatmap' };
+    return { screen: 'driver-home' };
+  }
+  if (n.type === 'arrival') {
+    return { screen: 'gps-tracking', params: { tripId: n?.meta?.tripId || 'T001' } };
+  }
+  if (n.type === 'booking' && n?.meta?.tripId) {
+    return { screen: 'trip-detail', params: { tripId: n.meta.tripId } };
+  }
+  return { screen: 'trip-history' };
+}
+
+window.nfOpen = async function (id) {
   try {
     await VoyajiiAPI.markNotificationRead(id);
-    const list = await VoyajiiAPI.getNotifications(VoyajiiState.get('user')?.id);
+    const userId = VoyajiiState.get('user')?.id;
+    const list = await VoyajiiAPI.getNotifications(userId);
+    const selected = (list || []).find((x) => x.id === id);
     const unread = (list || []).filter((x) => !x.read).length;
     VoyajiiState.set({ unreadNotifCount: unread });
+    const action = nfResolveAction(selected || {});
+    if (action && action.screen) {
+      VoyajiiRouter.navigate(action.screen, action.params || {});
+      return;
+    }
     window['onScreen_notifications']();
   } catch {}
 };

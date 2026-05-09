@@ -94,6 +94,13 @@
   - frees seats in `MOCK_TRIPS`
   - updates available seats and `full/available` status
   - auto-promotes waitlist and creates targeted notification.
+- Notification deep-links:
+  - notifications now support contextual navigation via `action: { screen, params }`
+  - click behavior routes users directly to related feature (tracking, trip detail, heatmap, alerts, etc.)
+  - fallback routing is role-aware (student/driver).
+- UI consistency pass:
+  - notification cards migrated to design-system token classes (`bg-bg-card`, `border-border-subtle`, `text-on-surface`)
+  - reduced hardcoded color use in notifications for better theme coherence.
 
 ## 9) Local Storage / Session Keys
 - Session: `voyajii_session` (`sessionStorage`)

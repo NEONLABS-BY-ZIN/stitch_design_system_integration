@@ -419,10 +419,22 @@ const VoyajiiAPI = (function () {
   ];
 
   const MOCK_NOTIFICATIONS = [
-    { id:'N001', type:'booking', title:'Réservation confirmée', body:'Votre trajet Alger → Oran est confirmé. Place N°7.', time:'il y a 2h', read:false },
-    { id:'N002', type:'alert', title:'Rappel départ', body:'Votre bus part demain à 06:30. Soyez à l\'arrêt 15 min avant.', time:'il y a 1j', read:false },
-    { id:'N003', type:'arrival', title:'Bus bientôt arrivé', body:'Votre bus est à 10 minutes de la destination.', time:'il y a 3j', read:true },
-    { id:'N004', type:'booking', title:'Nouvelle réservation', body:'Un étudiant a réservé sur votre trajet Alger → Oran.', time:'il y a 4j', read:true }
+    {
+      id:'N001', type:'booking', title:'Réservation confirmée', body:'Votre trajet Alger → Oran est confirmé. Place N°7.', time:'il y a 2h', read:false,
+      action: { screen: 'trip-history' },
+    },
+    {
+      id:'N002', type:'alert', title:'Rappel départ', body:'Votre bus part demain à 06:30. Soyez à l\'arrêt 15 min avant.', time:'il y a 1j', read:false,
+      action: { screen: 'trip-history' },
+    },
+    {
+      id:'N003', type:'arrival', title:'Bus bientôt arrivé', body:'Votre bus est à 10 minutes de la destination.', time:'il y a 3j', read:true,
+      action: { screen: 'gps-tracking', params: { tripId: 'T001' } },
+    },
+    {
+      id:'N004', type:'booking', title:'Nouvelle réservation', body:'Un étudiant a réservé sur votre trajet Alger → Oran.', time:'il y a 4j', read:true,
+      action: { screen: 'driver-trip-detail', params: { tripId: 'T001' } },
+    }
   ];
 
   const MOCK_CHAT_MESSAGES = [
@@ -477,9 +489,18 @@ const VoyajiiAPI = (function () {
   ];
 
   const MOCK_DRIVER_SMART_NOTIFS = [
-    { id: 'DN001', type: 'alert', title: 'Forte demande maintenant', body: 'Zone Alger Centre: +28 étudiants recherchent un départ < 30 min.', time: 'à l’instant', read: false },
-    { id: 'DN002', type: 'booking', title: 'Trajet presque complet', body: 'Alger → Oran: 6/7 places réservées.', time: 'il y a 12 min', read: false },
-    { id: 'DN003', type: 'arrival', title: 'Étudiants en attente', body: '3 étudiants attendent au point USTHB Porte Ouest.', time: 'il y a 28 min', read: true },
+    {
+      id: 'DN001', type: 'alert', title: 'Forte demande maintenant', body: 'Zone Alger Centre: +28 étudiants recherchent un départ < 30 min.', time: 'à l’instant', read: false,
+      action: { screen: 'driver-demand-heatmap' },
+    },
+    {
+      id: 'DN002', type: 'booking', title: 'Trajet presque complet', body: 'Alger → Oran: 6/7 places réservées.', time: 'il y a 12 min', read: false,
+      action: { screen: 'driver-trip-detail', params: { tripId: 'T001' } },
+    },
+    {
+      id: 'DN003', type: 'arrival', title: 'Étudiants en attente', body: '3 étudiants attendent au point USTHB Porte Ouest.', time: 'il y a 28 min', read: true,
+      action: { screen: 'driver-trip-detail', params: { tripId: 'T001' } },
+    },
   ];
 
   const MOCK_DRIVER_EARNINGS = {
@@ -699,6 +720,7 @@ const VoyajiiAPI = (function () {
         body: 'Un passager a annulé. Ouvrez le trajet et réservez avant que la place soit reprise.',
         time: 'à l’instant',
         read: false,
+        action: { screen: 'trip-detail', params: { tripId } },
         meta: { userId: next.userId, tripId },
       });
       freed++;
@@ -884,6 +906,7 @@ const VoyajiiAPI = (function () {
       body: h.body || '',
       time: formatNotifTime(h.at),
       read: false,
+      action: { screen: 'student-trip-alerts' },
     }));
     const mockStudent = MOCK_NOTIFICATIONS.filter((n) => {
       const uid = n.meta && n.meta.userId;
